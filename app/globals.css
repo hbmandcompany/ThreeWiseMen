@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-saas: var(--font-plus-jakarta), "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", system-ui, sans-serif;
+
+  --color-ink: #0b1324;
+  --color-ink-soft: #121c32;
+  --color-cream: #faf6ef;
+  --color-wheat: #e9dcc4;
+  --color-sage: #8fa894;
+  --color-sage-dark: #5c7362;
+  --color-jade: #1f5c52;
+  --color-gold: #c9a227;
+  --color-terracotta: #b85c3c;
+
+  --shadow-luxury: 0 24px 80px rgb(11 19 36 / 0.35),
+    0 0 0 1px rgb(255 255 255 / 0.06) inset;
+
+  --background-image-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-ink antialiased;
+}
+
+::selection {
+  background: rgb(31 92 82 / 0.25);
+}
+
+.glass-panel {
+  background: linear-gradient(
+      145deg,
+      rgb(250 246 239 / 0.72),
+      rgb(232 229 238 / 0.45)
+    ),
+    rgb(250 246 239 / 0.35);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgb(255 255 255 / 0.55);
+  box-shadow: 0 24px 64px rgb(11 19 36 / 0.12),
+    inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+
+.glass-panel-dark {
+  background: linear-gradient(
+    155deg,
+    rgb(22 38 74 / 0.82),
+    rgb(13 26 54 / 0.72)
+  );
+  backdrop-filter: blur(18px);
+  border: 1px solid rgb(106 157 247 / 0.12);
+  box-shadow: var(--shadow-luxury);
+}
+
+.text-gradient-brand {
+  background: linear-gradient(120deg, #faf6ef 0%, #e9dcc4 42%, #7dd3c9 72%, #9eb8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ring-luxury {
+  box-shadow: 0 0 0 1px rgb(201 162 39 / 0.35),
+    0 20px 50px rgb(11 19 36 / 0.2);
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+@keyframes shimmer-edge {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.hero-ring {
+  background: linear-gradient(
+    115deg,
+    rgb(255 255 255 / 0.15),
+    rgb(201 162 39 / 0.55),
+    rgb(125 211 201 / 0.45),
+    rgb(154 168 247 / 0.65),
+    rgb(255 255 255 / 0.08)
+  );
+  background-size: 200% 200%;
+  animation: shimmer-edge 18s linear infinite;
+}
